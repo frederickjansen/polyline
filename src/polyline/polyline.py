@@ -12,8 +12,10 @@ def _pcitr(iterable):
 
 
 def _py2_round(x):
-    # The polyline algorithm uses Python 2's way of rounding
-    return int(math.copysign(math.floor(math.fabs(x) + 0.5), x))
+    fraction, whole = math.modf(x)
+    if abs(fraction) >= 0.5:
+        whole += math.copysign(1, x)
+    return int(whole)
 
 
 def _write(output, curr_value, prev_value, factor):

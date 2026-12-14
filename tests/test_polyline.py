@@ -169,6 +169,16 @@ def test_encode_single_point_rounding():
     assert e == '?A?@'
 
 
+def test_encode_rounding_at_half_unit():
+    below_half = 4.9999999999999996e-6
+    half = 5e-6
+    above_half = 5.000000000000001e-6
+
+    assert polyline.encode([(below_half, -below_half)]) == '??'
+    assert polyline.encode([(half, -half)]) == 'A@'
+    assert polyline.encode([(above_half, -above_half)]) == 'A@'
+
+
 def test_rounding_py3_match_py2():
     e = polyline.encode([
         (36.05322, -112.084004),
