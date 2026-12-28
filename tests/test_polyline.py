@@ -134,6 +134,15 @@ def test_encode_geojson():
     assert e == '_p~iF~ps|U_ulLnnqC_mqNvxq`@'
 
 
+def test_encode_geojson_with_altitude():
+    coordinates = [
+        [-120.200, 38.500, 715],
+        [-120.950, 40.700, 900],
+        [-126.453, 43.252, 640],
+    ]
+    assert polyline.encode(coordinates, geojson=True) == '_p~iF~ps|U_ulLnnqC_mqNvxq`@'
+
+
 def test_encode_official_example_precision():
     e = polyline.encode([
         (38.500, -120.200),

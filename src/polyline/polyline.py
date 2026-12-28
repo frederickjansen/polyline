@@ -4,7 +4,7 @@ A Python implementation of Google's Encoded Polyline Algorithm Format.
 import io
 import itertools
 import math
-from typing import List, Tuple
+from typing import List, Sequence, Tuple
 
 
 def _pcitr(iterable):
@@ -69,7 +69,7 @@ def decode(expression: str, precision: int = 5, geojson: bool = False) -> List[T
     return coordinates
 
 
-def encode(coordinates: List[Tuple[float, float]], precision: int = 5, geojson: bool = False) -> str:
+def encode(coordinates: Sequence[Sequence[float]], precision: int = 5, geojson: bool = False) -> str:
     """
     Encode a set of coordinates in a polyline string.
 
@@ -77,14 +77,14 @@ def encode(coordinates: List[Tuple[float, float]], precision: int = 5, geojson: 
         is expected to be (lat, lon).
     :param precision: Precision of the coordinates to encode. Google Maps uses 5, OpenStreetMap uses 6.
         The default value is 5.
-    :param geojson: Set to True in order to encode (lon, lat) tuples.
+    :param geojson: Set to True to encode GeoJSON positions in (lon, lat) order. Optional altitude is ignored.
     :return: The encoded polyline string.
     """
     if len(coordinates) == 0:
         return ''
 
     if geojson is True:
-        coordinates = [t[::-1] for t in coordinates]
+        coordinates = [(point[1], point[0]) for point in coordinates]
 
     output, factor = io.StringIO(), int(10 ** precision)
 
